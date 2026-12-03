@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/user";
 import { formatLongDate, greetingFor, toDateKey } from "@/lib/dates";
 import { getEntry } from "@/lib/journal";
 import { EntryEditor } from "./journal/entry-editor";
+import { nameFor } from "@/lib/profile-rules";
 
 // "Today": the heart of the app. Schedule arrives in Step 3.
 export default async function TodayPage() {
@@ -10,7 +11,7 @@ export default async function TodayPage() {
   const now = new Date();
   const today = toDateKey(now, user.timeZone);
   const entry = await getEntry(today);
-  const name = user.displayName ?? user.email.split("@")[0];
+  const name = nameFor(user);
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-6 py-10">
@@ -21,6 +22,11 @@ export default async function TodayPage() {
         <h1 className="font-serif text-4xl">
           {greetingFor(now, user.timeZone)}, {name}
         </h1>
+        {!user.displayName && (
+          <Link href="/settings" className="self-start text-sm text-muted underline underline-offset-4">
+            Choose what I call you
+          </Link>
+        )}
       </header>
 
       <div className="grid gap-6 md:grid-cols-[3fr_2fr]">

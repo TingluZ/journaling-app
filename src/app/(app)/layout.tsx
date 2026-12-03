@@ -14,9 +14,14 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             Journal
           </Link>
         </div>
-        <form action={logOut}>
-          <button className="text-muted hover:text-foreground">Log out</button>
-        </form>
+        <div className="flex gap-5">
+          <Link href="/settings" className="text-muted hover:text-foreground">
+            Settings
+          </Link>
+          <form action={logOut}>
+            <button className="text-muted hover:text-foreground">Log out</button>
+          </form>
+        </div>
       </nav>
       {children}
     </div>
