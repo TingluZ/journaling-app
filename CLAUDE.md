@@ -30,6 +30,11 @@ The owner directs; Claude builds. Explain choices in plain language when asked.
 - **Styling:** use theme tokens only (`bg-surface`, `text-muted`,
   `border-line`, `bg-accent`, `font-serif`…) defined in `src/app/globals.css`.
   No raw hex colors in components, so the mood-board theme can swap them.
+- **Pages:** signed-in pages live in `src/app/(app)/` and share its nav layout.
+  Data reads go in `src/lib/<feature>.ts`; pure rules (validation, date math)
+  go in `src/lib/<feature>-rules.ts` with tests next to them.
+- **Journal:** one entry per user per day (unique `user_id, entry_date`); save
+  with an upsert.
 - **Mutations:** Server Actions (`"use server"`), validated on the server.
 - **Small steps:** one feature per pull request, each ending in a working
   Vercel preview. Add or update a Vitest test for any logic you write.
